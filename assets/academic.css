@@ -50,10 +50,12 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 h1 { margin: 0 0 7px; font-size: 30px; line-height: 1.2; font-weight: normal; letter-spacing: -.4px; }
 .pronunciation { display: inline-block; font-size: 15px; text-decoration: none; vertical-align: middle; padding: 6px; }
 .name-suffix { white-space: nowrap; }
-.identity p { margin: 2px 0; }
-.identity b { font-weight: normal; }
+.identity p { margin: 0; }
+.identity .contact-email { font-size: 14px; }
+.identity .affiliation { margin-top: 10px; font-size: 17px; }
+.identity b { font-weight: bold; }
 .portrait { grid-column: 1; grid-row: 1 / span 3; width: 234px; max-width: 100%; height: auto; margin-top: 3px; }
-.biography { grid-column: 2; margin-top: 13px; }
+.biography { grid-column: 2; margin-top: 23px; }
 p { margin: 0 0 9px; }
 .profile-links { grid-column: 2; display: grid; grid-template-columns: repeat(4, max-content); column-gap: 20px; list-style: none; padding: 0; margin: 2px 0 0; font-size: 14px; }
 .profile-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; }
