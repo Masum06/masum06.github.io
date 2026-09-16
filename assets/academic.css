@@ -4,7 +4,9 @@
   --ink: #272727;
   --muted: #555;
   --link: #214e78;
-  --rule: #d4d6d8;
+  --rule: #d6dfe1;
+  --heading: #293f50;
+  --accent: #426b69;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 24px; }
@@ -47,22 +49,32 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
   margin: 26px 0 26px;
 }
 .identity { grid-column: 2; grid-row: 1; }
-h1 { margin: 0 0 7px; font-size: 30px; line-height: 1.2; font-weight: normal; letter-spacing: -.4px; }
+h1 { color: var(--heading); margin: 0 0 7px; font-size: 30px; line-height: 1.2; font-weight: normal; letter-spacing: -.4px; }
 .pronunciation { display: inline-block; font-size: 15px; text-decoration: none; vertical-align: middle; padding: 6px; }
 .name-suffix { white-space: nowrap; }
 .identity p { margin: 0; }
-.identity .contact-email { font-size: 14px; }
+.identity .contact-email { font-size: 14px; color: #4c6069; }
 .identity .affiliation { margin-top: 10px; font-size: 17px; }
 .identity b { font-weight: bold; }
+
+
 .portrait { grid-column: 1; grid-row: 1 / span 3; width: 234px; max-width: 100%; height: auto; margin-top: 3px; }
 .biography { grid-column: 2; margin-top: 23px; }
 p { margin: 0 0 9px; }
 .profile-links { grid-column: 2; display: grid; grid-template-columns: repeat(4, max-content); column-gap: 20px; list-style: none; padding: 0; margin: 2px 0 0; font-size: 14px; }
 .profile-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; }
 .profile-links .fa { width: 16px; text-align: center; font-size: 14px; color: #526a80; }
+/* Muted accents keep the profile icons recognizable without dominating the text. */
+.profile-links .fa-graduation-cap { color: #506e91; }
+.profile-links .fa-twitter { color: #4d7f98; }
+.profile-links .fa-github { color: #565467; }
+.profile-links .fa-linkedin { color: #3e6c89; }
+.profile-links .fa-medium { color: #4f7667; }
+.profile-links .fa-book { color: #806c52; }
+.profile-links .fa-youtube { color: #a65d58; }
 .social-icon { width: 14px; height: 14px; object-fit: contain; }
 section { margin: 0 0 26px; }
-h2 { margin: 0 0 13px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); font-size: 24px; line-height: 1.3; font-weight: normal; }
+h2 { color: var(--heading); margin: 0 0 13px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); font-size: 24px; line-height: 1.3; font-weight: normal; }
 h3 { margin: 19px 0 10px; font-size: 17px; line-height: 1.4; font-weight: bold; }
 .topic-toggle { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 48px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .topic-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
@@ -74,7 +86,7 @@ h3 { margin: 19px 0 10px; font-size: 17px; line-height: 1.4; font-weight: bold; 
 }
 .highlights { padding: 0; margin: 0; list-style: none; }
 .highlights li { display: grid; grid-template-columns: 155px minmax(0,1fr); gap: 14px; margin-bottom: 10px; }
-.date { color: var(--muted); font-size: 15px; padding-top: 2px; }
+.date { color: #526d70; font-size: 15px; padding-top: 2px; }
 .older-highlights { margin-top: 3px; }
 .older-highlights summary { width: fit-content; margin-left: 169px; padding: 5px 0; color: var(--link); font-size: 14px; cursor: pointer; }
 .older-highlights summary:hover { text-decoration: underline; }
@@ -82,7 +94,7 @@ h3 { margin: 19px 0 10px; font-size: 17px; line-height: 1.4; font-weight: bold; 
 .older-highlights[open] summary { margin-bottom: 10px; }
 .papers { list-style: disc; padding: 0 0 0 19px; margin: 0; }
 .paper { padding-left: 12px; margin: 0 0 13px; line-height: 1.4; }
-.paper::marker { color: var(--muted); font-size: .8em; }
+.paper::marker { color: #6c8687; font-size: .8em; }
 .paper-title { margin-left: -12px; margin-bottom: 1px; line-height: 1.4; }
 .paper-title a { font-weight: normal; }
 .authors, .venue { display: inline; font-size: 14px; line-height: 1.4; }
@@ -118,6 +130,7 @@ footer a { color: var(--muted); }
 main { overflow-wrap: anywhere; }
 @media print {
   body { font-size: 11pt; color: #000; }
+  h1, h2, .identity .contact-email, .affiliation a, .date, .profile-links .fa { color: #000; }
   .page { max-width: none; padding: 0; }
   .site-nav, .skip-link { display: none; }
   a, a:visited { color: #000; text-decoration: none; }
