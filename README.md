@@ -1,3 +1,3 @@
 # masum06.github.io
 Personal website
-https://masumhasan.net/
+https://masumhasan.com/
