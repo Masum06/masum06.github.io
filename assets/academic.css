@@ -56,10 +56,14 @@ h1 { color: var(--heading); margin: 0 0 7px; font-size: 30px; line-height: 1.2; 
 .identity .contact-email { font-size: 14px; color: #4c6069; }
 .identity .affiliation { margin-top: 10px; font-size: 17px; }
 .identity b { font-weight: bold; }
+.linkedin-button, .linkedin-button:visited { display: inline-flex; align-items: baseline; gap: 7px; min-height: 40px; margin-top: 10px; padding: 9px 13px; border: 1px solid #0a66c2; border-radius: 4px; background: #0a66c2; color: #fff; font: 14px/20px Arial, sans-serif; text-decoration: none; }
+.profile > .linkedin-button { grid-column: 2; grid-row: 2; justify-self: start; }
+.linkedin-button:hover { background: #084e96; border-color: #084e96; color: #fff; text-decoration: none; }
+.linkedin-button .fa { flex: 0 0 auto; font-size: 14px; line-height: 20px; }
 
 
-.portrait { grid-column: 1; grid-row: 1 / span 3; width: 234px; max-width: 100%; height: auto; margin-top: 3px; }
-.biography { grid-column: 2; margin-top: 23px; }
+.portrait { grid-column: 1; grid-row: 1 / span 4; width: 234px; max-width: 100%; height: auto; margin-top: 3px; }
+.biography { grid-column: 2; margin-top: 10px; }
 p { margin: 0 0 9px; }
 .profile-links { grid-column: 2; display: grid; grid-template-columns: repeat(4, max-content); column-gap: 20px; list-style: none; padding: 0; margin: 2px 0 0; font-size: 14px; }
 .profile-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; }
@@ -112,7 +116,9 @@ footer a { color: var(--muted); }
   .profile { grid-template-columns: minmax(0,1fr); margin: 22px 0 24px; align-items: start; }
   .identity { grid-column: 1; grid-row: 1; text-align: center; }
   h1 { font-size: 25px; }
-  .portrait { width: 216px; grid-column: 1; grid-row: 2; justify-self: center; margin-top: 15px; }
+  .portrait { width: 216px; grid-column: 1; grid-row: 2; justify-self: center; margin-top: 10px; }
+  .profile > .linkedin-button { grid-column: 1; grid-row: 3; justify-self: center; }
+  .profile:has(> .linkedin-button) .biography { margin-top: 10px; }
   .biography { grid-column: 1 / -1; margin-top: 17px; }
   .profile-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; column-gap: 17px; margin-top: 1px; }
   .profile-links a { min-height: 40px; }
@@ -129,6 +135,7 @@ footer a { color: var(--muted); }
 /* Handles enlarged text and unusually long words without horizontal scrolling. */
 main { overflow-wrap: anywhere; }
 @media print {
+  .linkedin-button, .linkedin-button:visited { background: transparent; color: #000; border-color: #777; }
   body { font-size: 11pt; color: #000; }
   h1, h2, .identity .contact-email, .affiliation a, .date, .profile-links .fa { color: #000; }
   .page { max-width: none; padding: 0; }
